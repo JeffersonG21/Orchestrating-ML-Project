@@ -1,8 +1,8 @@
-from sklearn.ensemble import RandomForestRegressor
 import numpy as np
 import pandas as pd
 import joblib
 from datetime import datetime
+from sklearn.ensemble import HistGradientBoostingRegressor
 
 def generate_synthetic_user_data(n_samples):
     """
@@ -48,10 +48,8 @@ def train_model():
         X = df.drop('engagement_score', axis=1)
         y = df['engagement_score']
         
-        # TODO: Train model to predict Y given X
-        # you can use any model but we suggest (and import) RandomForestRegressor
-        model = ...
-        
+        model = HistGradientBoostingRegressor(random_state=42, max_iter=100)
+        model.fit(X, y)
         # Save model and metadata
         model_info = {
             'model': model,

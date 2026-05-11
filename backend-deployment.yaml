@@ -14,14 +14,15 @@ spec:
     spec:
       containers:
       - name: flask-backend
-        # TODO: Replace <DockerHub-Username> with your Docker Hub username, and use the appropriate image name and tag
-        image: <DockerHub-Username>/<backend-image-name>:<backend-image-tag>
+        image: jeffersong390/backend:1.0.0
         imagePullPolicy: Always
         ports:
         - containerPort: 5001
         lifecycle:
           preStop:
-            ## TODO: Implement a preStop hook that signals the running application to
+            exec: 
+              command: ["/bin/sh", "-c", "kill -USR1 1 && sleep 5"]
+            ## preStop hook that signals the running application to
             ## log that shutdown preparation has started, then waits briefly before
             ## Kubernetes sends SIGTERM to terminate the container.
         volumeMounts:
@@ -36,7 +37,7 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name:  flask-backend-service # TODO: Specify a unique service name if deploying multiple services
+  name:  flask-backend-service # Specify a unique service name if deploying multiple services
 spec:
   type: NodePort
   selector:
